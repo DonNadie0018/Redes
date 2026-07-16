@@ -1,127 +1,1254 @@
-/* RESET */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/*====================================================
+=            DON NADIE - FUTURISTIC CARD
+=            PARTE 1
+====================================================*/
+
+/*=========================
+  RESET
+=========================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-/* FONDO ESPACIO */
-body {
-  font-family: 'Arial', sans-serif;
-  min-height: 100vh;
-  background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #02040f 100%);
-  overflow: hidden;
+html{
+    scroll-behavior:smooth;
 }
 
-/* CONTENEDOR ESTRELLAS */
-.stars, .stars2, .stars3 {
-  position: fixed;
-  width: 1px;
-  height: 1px;
-  background: transparent;
-  box-shadow: 0 0 white;
-  animation: animStars linear infinite;
+body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    color:#fff;
+    background:#030712;
 }
 
-.stars {
-  box-shadow: 1000px 2000px #fff, 1500px 300px #fff, 400px 800px #fff,
-              700px 1200px #fff, 2000px 500px #fff;
-  animation-duration: 120s;
+/*=========================
+ VARIABLES
+=========================*/
+
+:root{
+
+    --primary:#21d4fd;
+
+    --secondary:#0ea5e9;
+
+    --accent:#67e8f9;
+
+    --glass:rgba(18,25,40,.55);
+
+    --border:rgba(255,255,255,.12);
+
+    --shadow:rgba(33,212,253,.45);
+
+    --text:#ffffff;
+
+    --text2:#9ca3af;
+
+    --radius:28px;
+
 }
 
-.stars2 {
-  box-shadow: 300px 1500px #aaa, 900px 700px #aaa, 1600px 1100px #aaa;
-  animation-duration: 200s;
+/*=========================
+ BACKGROUND
+=========================*/
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-3;
+
+    background:
+    radial-gradient(circle at top,#0f172a 0%,#050816 45%,#010409 100%);
+
 }
 
-.stars3 {
-  box-shadow: 600px 400px #666, 1200px 900px #666;
-  animation-duration: 300s;
+/* Brillos */
+
+.background span{
+
+    position:absolute;
+
+    display:block;
+
+    border-radius:50%;
+
+    filter:blur(80px);
+
+    animation:floatGlow 18s ease-in-out infinite;
+
+    opacity:.45;
+
 }
 
-@keyframes animStars {
-  from { transform: translateY(0); }
-  to   { transform: translateY(-2000px); }
+.background span:nth-child(1){
+
+    width:380px;
+    height:380px;
+
+    background:#0ea5e9;
+
+    top:-120px;
+    left:-120px;
+
 }
 
-/* CARD */
-.profile-card {
-  background: rgba(20, 30, 48, 0.85);
-  backdrop-filter: blur(10px);
-  border-radius: 18px;
-  border: 1px solid rgba(255,255,255,0.1);
-  color: white;
+.background span:nth-child(2){
 
-  max-width: 340px;   /* antes 390px */
-  width: 100%;
-  padding: 1.5rem;    /* menos padding */
+    width:300px;
+    height:300px;
+
+    background:#2563eb;
+
+    right:-80px;
+    top:10%;
+
+    animation-delay:3s;
+
 }
 
+.background span:nth-child(3){
 
-/* FOTO PERFIL */
-.profile-img {
-  width: 100px;       /* antes 120px */
-  height: 100px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid #00d4ff;
-  margin-top: -60px;  /* ajusta el solapado */
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+    width:420px;
+    height:420px;
+
+    background:#06b6d4;
+
+    bottom:-180px;
+    left:15%;
+
+    animation-delay:7s;
+
 }
 
+.background span:nth-child(4){
 
+    width:260px;
+    height:260px;
 
-/* TEXTO */
-h3 {
-  color: #e0e0e0;
+    background:#38bdf8;
+
+    bottom:5%;
+    right:12%;
+
+    animation-delay:10s;
+
 }
 
-.text-muted {
-  color: #9aa4b2 !important;
+@keyframes floatGlow{
+
+    0%{
+
+        transform:translateY(0) scale(1);
+
+    }
+
+    50%{
+
+        transform:translateY(-45px) scale(1.15);
+
+    }
+
+    100%{
+
+        transform:translateY(0) scale(1);
+
+    }
+
 }
 
-/* BOTONES */
-.btn {
-  background: rgba(255,255,255,0.05);
-  color: #eaeaea;
-  border: 1px solid rgba(255,255,255,0.15);
-  transition: all 0.3s ease;
+/*=========================
+ CONTENEDOR
+=========================*/
+
+.container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:60px 20px;
 }
 
-.btn-lg {
-  padding: 0.55rem 1rem;
-  font-size: 0.95rem;
+/*=========================
+ TARJETA
+=========================*/
+
+.card{
+
+    position:relative;
+
+    width:420px;
+
+    max-width:100%;
+
+    border-radius:var(--radius);
+
+    background:var(--glass);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+
+    0 0 20px rgba(0,0,0,.35),
+
+    0 0 45px rgba(33,212,253,.18),
+
+    inset 0 0 18px rgba(255,255,255,.03);
+
+    overflow:hidden;
+
+    transition:.45s;
+
+}
+.card::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+        linear-gradient(
+
+            120deg,
+
+            transparent 15%,
+
+            rgba(255,255,255,.10) 35%,
+
+            rgba(255,255,255,.03) 50%,
+
+            transparent 70%
+
+        );
+
+    transform:translateX(-130%);
+
+    animation:hologram 7s linear infinite;
+
+}
+@keyframes hologram{
+
+    0%{
+
+        transform:translateX(-130%);
+
+    }
+
+    100%{
+
+        transform:translateX(180%);
+
+    }
+
+}
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-2px;
+
+    border-radius:inherit;
+
+    padding:2px;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            #00d4ff,
+
+            #006eff,
+
+            #00d4ff,
+
+            #6ef7ff,
+
+            #00d4ff
+
+        );
+
+    background-size:300% 300%;
+
+    animation:borderEnergy 8s linear infinite;
+
+    -webkit-mask:
+
+        linear-gradient(#fff 0 0) content-box,
+
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite:xor;
+
+    mask-composite:exclude;
+
+    pointer-events:none;
+
+}
+@keyframes borderEnergy{
+
+    0%{
+
+        background-position:0% 50%;
+
+    }
+
+    100%{
+
+        background-position:300% 50%;
+
+    }
+
 }
 
-.social-btn {
-  margin-bottom: 0.6rem;
-}
-.social-btn:hover {
-  transform: translateY(-2px) scale(1.01);
-  box-shadow: 0 8px 20px rgba(0, 212, 255, 0.25);
-}
-.toast-copy {
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #00d4ff;
-  color: #000;
-  padding: 10px 18px;
-  border-radius: 20px;
-  font-weight: 600;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: 999;
-}
-.toast-copy.show {
-  opacity: 1;
+.card:hover{
+
+    box-shadow:
+
+        0 35px 100px rgba(0,0,0,.45),
+
+        0 0 45px rgba(33,212,253,.40),
+
+        0 0 90px rgba(33,212,253,.20);
+
 }
 
+/*=========================
+ BORDE ANIMADO
+=========================*/
 
-.btn:hover {
-  transform: scale(1.05);
-  background: rgba(0, 212, 255, 0.15);
-  border-color: #00d4ff;
-  color: white;
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-2px;
+
+    border-radius:inherit;
+
+    padding:2px;
+
+    background:linear-gradient(
+    135deg,
+    transparent,
+    rgba(33,212,253,.95),
+    transparent);
+
+    -webkit-mask:
+
+    linear-gradient(#fff 0 0) content-box,
+
+    linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite:xor;
+
+    mask-composite:exclude;
+
+    animation:borderMove 6s linear infinite;
+
+    pointer-events:none;
+
+}
+
+@keyframes borderMove{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/*=========================
+ GLOW
+=========================*/
+
+.glow{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+    radial-gradient(circle at top,
+
+    rgba(33,212,253,.22),
+
+    transparent 60%);
+
+}
+
+/*=========================
+ PERFIL
+=========================*/
+
+.profile{
+
+    text-align:center;
+
+    padding:45px 35px 25px;
+
+    position:relative;
+
+}
+
+/*=========================
+ FOTO
+=========================*/
+
+.avatar{
+
+    width:140px;
+
+    height:140px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:4px solid rgba(255,255,255,.15);
+
+    position:relative;
+
+    z-index:5;
+
+    box-shadow:
+
+    0 0 25px rgba(33,212,253,.45);
+
+    animation:floatAvatar 5s ease-in-out infinite;
+
+}
+
+@keyframes floatAvatar{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*=========================
+ ARO
+=========================*/
+
+.ring{
+
+    position:absolute;
+
+    width:165px;
+
+    height:165px;
+
+    border-radius:50%;
+
+    left:50%;
+
+    top:32px;
+
+    transform:translateX(-50%);
+
+    border:2px solid rgba(33,212,253,.55);
+
+    animation:ringRotate 10s linear infinite;
+
+    box-shadow:
+
+    0 0 25px rgba(33,212,253,.25);
+
+}
+
+@keyframes ringRotate{
+
+    from{
+
+        transform:translateX(-50%) rotate(0deg);
+
+    }
+
+    to{
+
+        transform:translateX(-50%) rotate(360deg);
+
+    }
+
+}
+
+/*=========================
+ TEXTO
+=========================*/
+
+.profile h1{
+
+    margin-top:22px;
+
+    font-family:'Orbitron',sans-serif;
+
+    font-size:30px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+}
+
+.profile h2{
+
+    margin-top:6px;
+
+    color:var(--accent);
+
+    font-size:17px;
+
+    font-weight:500;
+
+}
+
+.profile p{
+
+    margin-top:14px;
+
+    color:var(--text2);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:14px;
+
+}
+
+/*=========================
+ CONTENIDO
+=========================*/
+
+.content{
+
+    padding:28px;
+
+}
+
+.page{
+
+    display:none;
+
+}
+
+.page.active{
+
+    display:block;
+
+}
+
+.page h3{
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+    font-size:19px;
+
+    font-family:'Orbitron',sans-serif;
+
+    color:var(--accent);
+
+    letter-spacing:1px;
+
+}
+/*====================================================
+=            DON NADIE - FUTURISTIC CARD
+=            PARTE 2
+====================================================*/
+
+/*=========================
+  ITEMS (JUEGOS)
+=========================*/
+
+.item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:16px 18px;
+
+    margin-bottom:16px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.35s;
+
+    position:relative;
+
+    overflow:hidden;
+    .avatar::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:50%;
+
+    background:
+
+    linear-gradient(
+
+        135deg,
+
+        rgba(255,255,255,.35),
+
+        transparent 45%
+
+    );
+
+}
+
+}
+
+.item::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    left:-120%;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.15),
+        transparent
+    );
+
+    transition:.7s;
+
+}
+
+.item:hover::before{
+
+    left:120%;
+
+}
+
+.item:hover{
+
+    transform:translateY(-3px);
+
+    border-color:rgba(33,212,253,.5);
+
+    box-shadow:0 0 20px rgba(33,212,253,.15);
+
+}
+
+.item div{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    font-size:15px;
+
+}
+
+.item i{
+
+    color:var(--accent);
+
+    font-size:20px;
+
+}
+
+.item button{
+
+    width:42px;
+
+    height:42px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    background:rgba(33,212,253,.12);
+
+    color:white;
+
+    transition:.3s;
+
+}
+
+.item button:hover{
+
+    background:var(--primary);
+
+    transform:scale(1.1);
+
+}
+
+/*=========================
+ BOTÓN CAMBIAR PÁGINA
+=========================*/
+
+.change-page{
+
+    width:100%;
+
+    margin-top:25px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        #0ea5e9,
+        #2563eb
+    );
+
+    transition:.35s;
+
+}
+
+.change-page:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 0 25px rgba(33,212,253,.35);
+
+}
+
+/*=========================
+ REDES
+=========================*/
+
+.social-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:16px;
+
+}
+
+.social-grid a{
+
+    text-decoration:none;
+
+    color:white;
+
+    padding:18px 10px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.35s;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    min-height:95px;
+
+}
+
+.social-grid a i{
+
+    font-size:28px;
+
+    color:var(--accent);
+
+}
+
+.social-grid a:hover{
+
+    transform:translateY(-5px);
+
+    border-color:rgba(33,212,253,.45);
+
+    box-shadow:0 0 22px rgba(33,212,253,.20);
+
+}
+
+/*=========================
+ TOAST
+=========================*/
+
+#toast{
+
+    position:fixed;
+
+    left:50%;
+
+    bottom:35px;
+
+    transform:translateX(-50%) translateY(80px);
+
+    padding:15px 28px;
+
+    border-radius:40px;
+
+    background:rgba(20,20,30,.9);
+
+    color:white;
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(33,212,253,.4);
+
+    box-shadow:0 0 25px rgba(33,212,253,.25);
+
+    opacity:0;
+
+    transition:.45s;
+
+    z-index:9999;
+
+}
+
+#toast.show{
+
+    opacity:1;
+
+    transform:translateX(-50%) translateY(0);
+
+}
+
+/*=========================
+ FADE ENTRE PÁGINAS
+=========================*/
+
+.page{
+
+    animation:fade .45s ease;
+
+}
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(12px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*=========================
+ SCROLL
+=========================*/
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#21d4fd;
+
+    border-radius:20px;
+
+}
+
+/*=========================
+ RESPONSIVE
+=========================*/
+
+@media(max-width:768px){
+
+    body{
+
+        overflow:auto;
+
+    }
+
+    .container{
+
+        padding:25px;
+
+    }
+
+    .card{
+
+        width:100%;
+
+    }
+
+    .profile{
+
+        padding:35px 22px 20px;
+
+    }
+
+    .avatar{
+
+        width:120px;
+
+        height:120px;
+
+    }
+
+    .ring{
+
+        width:145px;
+
+        height:145px;
+
+    }
+
+    .profile h1{
+
+        font-size:25px;
+
+    }
+
+    .profile h2{
+
+        font-size:15px;
+
+    }
+
+    .content{
+
+        padding:22px;
+
+    }
+
+    .social-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .item{
+
+        padding:14px;
+
+    }
+
+    .item div{
+
+        font-size:14px;
+
+    }
+
+    .change-page{
+
+        font-size:14px;
+
+    }
+
+}
+body{
+    overflow-y:scroll;
+    overflow-x:hidden;
+}
+.card{
+    margin:40px 0;
+}
+/*=========================
+    GRID TECNOLÓGICO
+=========================*/
+
+.grid{
+
+    position:absolute;
+
+    inset:0;
+
+    background-image:
+
+    linear-gradient(rgba(33,212,253,.08) 1px, transparent 1px),
+
+    linear-gradient(90deg, rgba(33,212,253,.08) 1px, transparent 1px);
+
+    background-size:50px 50px;
+
+    opacity:.35;
+
+    animation:gridMove 25s linear infinite;
+
+}
+
+@keyframes gridMove{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(50px);
+
+    }
+
+}
+
+/*=========================
+        GLOWS
+=========================*/
+
+.glow{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(120px);
+
+    opacity:.25;
+
+}
+
+.glow1{
+
+    width:420px;
+
+    height:420px;
+
+    background:#00d4ff;
+
+    top:-150px;
+
+    left:-100px;
+
+    animation:float1 14s ease-in-out infinite;
+
+}
+
+.glow2{
+
+    width:350px;
+
+    height:350px;
+
+    background:#2563eb;
+
+    right:-100px;
+
+    top:20%;
+
+    animation:float2 18s ease-in-out infinite;
+
+}
+
+.glow3{
+
+    width:420px;
+
+    height:420px;
+
+    background:#06b6d4;
+
+    bottom:-180px;
+
+    left:30%;
+
+    animation:float3 16s ease-in-out infinite;
+
+}
+
+@keyframes float1{
+
+    50%{
+
+        transform:translateY(-60px);
+
+    }
+
+}
+
+@keyframes float2{
+
+    50%{
+
+        transform:translateX(-60px);
+
+    }
+
+}
+
+@keyframes float3{
+
+    50%{
+
+        transform:translate(40px,-40px);
+
+    }
+
+}
+
+/*=========================
+        PARTÍCULAS
+=========================*/
+
+.particles{
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+}
+
+.particles span{
+
+    position:absolute;
+
+    width:3px;
+
+    height:3px;
+
+    border-radius:50%;
+
+    background:#8be9ff;
+
+    box-shadow:0 0 12px #00d4ff;
+
+    animation:particle 12s linear infinite;
+
+}
+
+.particles span:nth-child(1){left:10%;animation-delay:0s;}
+.particles span:nth-child(2){left:20%;animation-delay:2s;}
+.particles span:nth-child(3){left:30%;animation-delay:5s;}
+.particles span:nth-child(4){left:40%;animation-delay:3s;}
+.particles span:nth-child(5){left:55%;animation-delay:7s;}
+.particles span:nth-child(6){left:65%;animation-delay:1s;}
+.particles span:nth-child(7){left:75%;animation-delay:4s;}
+.particles span:nth-child(8){left:85%;animation-delay:6s;}
+.particles span:nth-child(9){left:92%;animation-delay:8s;}
+.particles span:nth-child(10){left:98%;animation-delay:9s;}
+
+@keyframes particle{
+
+    from{
+
+        transform:translateY(110vh);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    80%{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-20vh);
+
+        opacity:0;
+
+    }
+
 }
